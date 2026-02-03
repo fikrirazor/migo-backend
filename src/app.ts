@@ -1,20 +1,47 @@
-import express, { Application } from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
+import express, { Application, Request, Response } from "express";
+import { errorHandler, notFoundHandler } from "@/middlewares/error";
+import { env } from "@/config/env";
+import logger from "@/config/pino";
+import routes from "@/routes";
 
-import {env} from './config/env';
-import routes from './routes';
-import { errorMiddleware } from './middlewares/error.middleware';
-
+// Initialize Express application
 const app: Application = express();
 
-app.use(helmet())
-app.use(cors())
-app.use(express.json())
-app.use(express.urlencoded({extended: true}))
+// Middleware
+app.use(express.json()); // req.body
+app.use(express.urlencoded({ extended: true }));
+app.use(logger); // req.log
 
-app.use('/api/v1', routes)
+// Expose public folder
+app.use(express.static("public"));
 
-app.use(errorMiddleware)
+// Health check route
+app.get("/health", (_req: Request, res: Response) => {
+  res.status(200).json({
+    status: "success",
+    message: "Server is running",
+    environment: env.NODE_ENV,
+    timestamp: new Date().toISOString(),
+  });
+});
 
+// Root route
+app.get("/", (_req: Request, res: Response) => {
+  res.status(200).json({
+    status: "success",
+    message: "Welcome to Express TypeScript API",
+    version: "1.0.0",
+  });
+});
+
+// API Routes
+app.use("/v1/", routes);
+
+// 404 handler
+app.use(notFoundHandler);
+
+// Error handler
+app.use(errorHandler);
+
+// export app
 export default app;

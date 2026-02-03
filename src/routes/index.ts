@@ -1,30 +1,16 @@
-import { Router } from 'express';
-import { StatusCodes } from 'http-status-codes';
+import { Router } from "express";
+import authenticationRoutes from "@/routes/authentication/routes";
+import usersRoutes from "@/routes/users/routes";
+import ticketsRoutes from "@/routes/tickets/routes";
+import ordersRoutes from "@/routes/orders/routes";
+import exampleRoutes from "@/routes/example/routes";
 
 const router = Router();
 
-// Basic health check route
-router.get('/', (req, res) => {
-  res.status(StatusCodes.OK).json({
-    status: 'success',
-    message: 'API is running successfully!',
-  });
-});
-
-// Health check endpoint
-router.get('/health', (req, res) => {
-  res.status(StatusCodes.OK).json({
-    status: 'success',
-    message: 'Health check passed',
-  });
-});
-
-// 404 handler for undefined routes
-router.use((req, res) => {
-  res.status(StatusCodes.NOT_FOUND).json({
-    status: 'fail',
-    message: `Route ${req.originalUrl} not found`,
-  });
-});
+router.use("/auth", authenticationRoutes);
+router.use("/users", usersRoutes);
+router.use("/tickets", ticketsRoutes);
+router.use("/orders", ordersRoutes);
+router.use("/example", exampleRoutes);
 
 export default router;

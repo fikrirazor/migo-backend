@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Coverage
+coverage/
+
+# Generated files
+src/generated/
+*.min.js
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Prisma migrations
+prisma/migrations/
+
+# SonarQube
+.scannerwork/
+
